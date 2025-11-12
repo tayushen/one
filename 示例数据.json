@@ -1,0 +1,52 @@
+[
+  {
+    "number": "TSG-001",
+    "status": "running",
+    "notes": "正常运转，温度稳定"
+  },
+  {
+    "number": "TSG-002",
+    "status": "running",
+    "notes": "今日已使用3次"
+  },
+  {
+    "number": "TSG-003",
+    "status": "major",
+    "notes": "内衬大修，预计工期15天"
+  },
+  {
+    "number": "TSG-004",
+    "status": "minor",
+    "notes": "阀门更换，预计2天完成"
+  },
+  {
+    "number": "TSG-005",
+    "status": "bottom",
+    "notes": "底部修补，预计3天"
+  },
+  {
+    "number": "TSG-006",
+    "status": "experimental",
+    "notes": "新材料测试罐"
+  },
+  {
+    "number": "TSG-007",
+    "status": "residual",
+    "notes": "残铁清理中"
+  },
+  {
+    "number": "TSG-008",
+    "status": "standby",
+    "notes": "备用状态，随时可用"
+  },
+  {
+    "number": "TSG-009",
+    "status": "running",
+    "notes": "运行良好，无异常"
+  },
+  {
+    "number": "TSG-010",
+    "status": "minor",
+    "notes": "传感器校准"
+  }
+]

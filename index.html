@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铁水罐运行状态大屏幕展示系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>铁水罐运行状态大屏幕展示系统</h1>
+            <div class="controls">
+                <button id="addTankBtn" class="btn btn-primary">添加铁水罐</button>
+                <button id="exportBtn" class="btn btn-secondary">导出数据</button>
+                <button id="importBtn" class="btn btn-secondary">导入数据</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 运行中的铁水罐 -->
+            <section class="status-section">
+                <h2 class="status-title running">在运行中的铁水罐</h2>
+                <div id="runningTanks" class="tanks-container">
+                    <!-- 运行中的铁水罐将在这里显示 -->
+                </div>
+            </section>
+
+            <!-- 检修中的铁水罐 -->
+            <section class="status-section">
+                <h2 class="status-title maintenance">在检修中的铁水罐</h2>
+                <div class="carousel-container">
+                    <div class="carousel-controls">
+                        <button class="carousel-btn prev-btn" onclick="tankSystem.prevCategory()">‹</button>
+                        <div class="carousel-indicator">
+                            <span class="carousel-counter">1/3</span>
+                        </div>
+                        <button class="carousel-btn next-btn" onclick="tankSystem.nextCategory()">›</button>
+                        <div class="carousel-toggle">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="autoCarouselToggle" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-text">自动轮播</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="maintenance-categories-carousel">
+                        <!-- 第一组：大修 & 中小修 -->
+                        <div class="category-group active" data-group="0">
+                            <div class="category-column">
+                                <h3 class="category-title major">大修</h3>
+                                <div id="majorRepairTanks1" class="tanks-container">
+                                    <!-- 大修铁水罐将在这里显示 -->
+                                </div>
+                            </div>
+                            <div class="category-column">
+                                <h3 class="category-title minor">中小修</h3>
+                                <div id="minorRepairTanks1" class="tanks-container">
+                                    <!-- 中小修铁水罐将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第二组：中小修 & 补底 -->
+                        <div class="category-group" data-group="1">
+                            <div class="category-column">
+                                <h3 class="category-title minor">中小修</h3>
+                                <div id="minorRepairTanks2" class="tanks-container">
+                                    <!-- 中小修铁水罐将在这里显示 -->
+                                </div>
+                            </div>
+                            <div class="category-column">
+                                <h3 class="category-title bottom">补底</h3>
+                                <div id="bottomRepairTanks1" class="tanks-container">
+                                    <!-- 补底铁水罐将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第三组：补底 & 实验罐 -->
+                        <div class="category-group" data-group="2">
+                            <div class="category-column">
+                                <h3 class="category-title bottom">补底</h3>
+                                <div id="bottomRepairTanks2" class="tanks-container">
+                                    <!-- 补底铁水罐将在这里显示 -->
+                                </div>
+                            </div>
+                            <div class="category-column">
+                                <h3 class="category-title experimental">实验罐</h3>
+                                <div id="experimentalTanks1" class="tanks-container">
+                                    <!-- 实验罐将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第四组：实验罐 & 残铁罐 -->
+                        <div class="category-group" data-group="3">
+                            <div class="category-column">
+                                <h3 class="category-title experimental">实验罐</h3>
+                                <div id="experimentalTanks2" class="tanks-container">
+                                    <!-- 实验罐将在这里显示 -->
+                                </div>
+                            </div>
+                            <div class="category-column">
+                                <h3 class="category-title residual">残铁罐</h3>
+                                <div id="residualTanks1" class="tanks-container">
+                                    <!-- 残铁罐将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第五组：残铁罐 & 备用罐 -->
+                        <div class="category-group" data-group="4">
+                            <div class="category-column">
+                                <h3 class="category-title residual">残铁罐</h3>
+                                <div id="residualTanks2" class="tanks-container">
+                                    <!-- 残铁罐将在这里显示 -->
+                                </div>
+                            </div>
+                            <div class="category-column">
+                                <h3 class="category-title standby">备用罐</h3>
+                                <div id="standbyTanks1" class="tanks-container">
+                                    <!-- 备用罐将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第六组：备用罐 & 大修 -->
+                        <div class="category-group" data-group="5">
+                            <div class="category-column">
+                                <h3 class="category-title standby">备用罐</h3>
+                                <div id="standbyTanks2" class="tanks-container">
+                                    <!-- 备用罐将在这里显示 -->
+                                </div>
+                            </div>
+                            <div class="category-column">
+                                <h3 class="category-title major">大修</h3>
+                                <div id="majorRepairTanks2" class="tanks-container">
+                                    <!-- 大修铁水罐将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 添加铁水罐的模态框 -->
+    <div id="addTankModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加铁水罐</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="tankForm">
+                    <div class="form-group">
+                        <label for="tankNumber">罐号:</label>
+                        <input type="text" id="tankNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tankStatus">状态:</label>
+                        <select id="tankStatus" required>
+                            <option value="">请选择状态</option>
+                            <option value="running">在运行中</option>
+                            <option value="major">大修</option>
+                            <option value="minor">中小修</option>
+                            <option value="bottom">补底</option>
+                            <option value="experimental">实验罐</option>
+                            <option value="residual">残铁罐</option>
+                            <option value="standby">备用罐</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tankNotes">备注信息:</label>
+                        <textarea id="tankNotes" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">添加</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
